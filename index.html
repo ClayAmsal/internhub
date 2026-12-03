@@ -141,8 +141,8 @@
       </a>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" onclick="toggleMenu()">☰</button>
       <nav class="nav" id="mainNav">
-        <button data-nav="home" class="" onclick="showView('home')">Beranda</button>
-        <button data-nav="overview" onclick="showView('overview')" class="active">Tahapan Magang</button>
+        <button data-nav="home" class="active" onclick="showView('home')">Beranda</button>
+        <button data-nav="overview" onclick="showView('overview')">Tahapan Magang</button>
         <button data-nav="documents" onclick="showView('documents')">Pusat Dokumen</button>
         <button data-nav="confirm" onclick="showView('confirm')">Pusat Konfirmasi</button>
         <button class="nav-cta" onclick="showView('overview')">Mulai jelajahi ↗</button>
@@ -152,7 +152,7 @@
 
   <main>
     <!-- HOME -->
-    <section class="view" id="view-home">
+    <section class="view active" id="view-home">
       <div class="hero">
         <div class="hero-content">
           <div class="eyebrow"><span class="dot"></span> Pusat informasi magang konversi</div>
@@ -188,7 +188,7 @@
     </section>
 
     <!-- DETAIL -->
-    <section class="view active" id="view-detail">
+    <section class="view" id="view-detail">
       <div class="page-top"><button onclick="showView('home')">Beranda</button><span> / </span><button onclick="showView('overview')">Tahapan Magang</button><span> / </span><span id="detailCrumb">Sebelum melakukan magang</span></div>
       <div class="page-intro"><div><div class="eyebrow" id="detailEyebrow">FASE 01 · 9 LANGKAH</div><h1 id="detailTitle">Persiapan dan Pengajuan Magang</h1><p id="detailDescription">Tahap awal untuk menemukan mitra, memperoleh persetujuan dosen wali, dan mengajukan rekomendasi magang kepada mitra.</p></div></div>
       <div class="detail-layout">
@@ -290,7 +290,7 @@ Apakah informasi tersebut masih berlaku dan siapa pihak yang dapat saya hubungi 
       <div class="note"><span class="note-icon">ⓘ</span><div>Referensi institusi di atas merupakan titik awal pengecekan. Pastikan edisi pedoman, cakupan program, serta ketentuan departemen yang relevan sebelum menetapkannya sebagai sumber final.</div></div>
     </section>
 
-    <footer class="footer"><div><strong>InternHub</strong> · Trusted Internship Knowledge Hub</div><div>Q3.03 Prototype · Q3.04 Core Build</div></footer>
+    <footer class="footer"><div><strong>InternHub</strong> · Trusted Internship Knowledge Hub</div><div>Q3.03 Prototype · Q3.04 Core Build · Q3.08 Iteration 01</div></footer>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
