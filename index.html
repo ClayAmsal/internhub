@@ -64,7 +64,7 @@
     .hero-search button{border:0;border-radius:9px;background:var(--green-900);color:white;padding:10px 15px;font-size:15px;font-weight:750;cursor:pointer}
     .section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:34px 0 15px}
     .section-head h2{font-size:23px;margin:0}.section-head p{font-size:15px;margin:0}
-    .guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .guide-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
     .guide-card,.panel,.stage-card,.step-card,.meta-card,.decision-card,.resource-card{background:white;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 16px rgba(22,54,46,.025)}
     .guide-card{padding:21px;min-height:154px;transition:.18s;cursor:pointer}.guide-card:hover,.stage-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b8cec2}
     .guide-icon{width:37px;height:37px;border-radius:11px;background:var(--green-50);color:var(--green-800);display:grid;place-items:center;font-size:19px;margin-bottom:14px}
@@ -91,6 +91,7 @@
     .footer{border-top:1px solid var(--line);padding:22px 0 0;margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:15px;color:#4a5b67;font-size:14px}.footer strong{color:var(--green-800)}
     .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--green-950);color:white;border-radius:10px;padding:11px 15px;font-size:15px;box-shadow:var(--shadow);transition:.2s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
     .empty{padding:26px;border:1px dashed #cbd9d0;border-radius:13px;text-align:center;color:var(--muted);font-size:16px;background:white}
+    @media(max-width:1100px) and (min-width:801px){.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:800px){
       .topbar{height:68px}.topbar-inner,main{width:calc(100% - 32px)}.brand{min-width:0}.menu-toggle{display:block}.nav{display:none;position:absolute;top:67px;left:0;right:0;background:white;border-bottom:1px solid var(--line);padding:12px 16px;box-shadow:var(--shadow);flex-direction:column;align-items:stretch}.nav.open{display:flex}.nav button{text-align:left;padding:12px}
       main{padding-top:20px}.hero{padding:31px 23px 25px;border-radius:20px}.hero:after{right:-190px;opacity:.55}.hero h1{font-size:38px;letter-spacing:-1.5px}.lead{font-size:17px}.hero-search{margin-top:20px}.hero-search button{padding:10px 11px}.guide-grid{grid-template-columns:1fr;gap:10px}.guide-card{min-height:0;padding:17px}.guide-icon{margin-bottom:9px}.section-head{align-items:flex-start;margin-top:27px}.page-intro{align-items:flex-start;flex-direction:column}.page-intro h1{font-size:32px}.stage-grid{grid-template-columns:1fr}.detail-layout{grid-template-columns:1fr}.side-stack{display:grid;grid-template-columns:1fr}.steps-panel{padding:16px}.confirm-grid{grid-template-columns:1fr}.overview-banner{align-items:flex-start;flex-direction:column}.overview-banner .banner-side{text-align:left}.footer{flex-direction:column;align-items:flex-start}
@@ -109,6 +110,9 @@
     .document-filter{display:flex;flex-direction:column;gap:5px;color:var(--muted);font-size:13px;font-weight:750}
     .document-filter select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font-size:14px}
     .documents-reset{min-height:43px}
+    .document-quick-search{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:13px 0 4px;color:var(--muted);font-size:13px}
+    .query-chip{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-900);padding:6px 11px;font-size:13px;font-weight:750;cursor:pointer}
+    .query-chip:hover{border-color:var(--green-700);background:#f4f8f5}
     .documents-results-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:25px 0 13px}
     .documents-results-head h2{font-size:23px;margin:0 0 3px}
     .documents-results-head p{font-size:14px;margin:0}
@@ -117,6 +121,9 @@
     .document-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;margin-bottom:12px}
     .document-card h3{font-size:18px;margin:0 0 7px}
     .document-card p{font-size:14px;line-height:1.6;margin:0 0 13px}
+    .document-card-guidance{border-left:3px solid var(--green-700);background:#f5f8f6;border-radius:0 9px 9px 0;padding:10px 12px;margin:0 0 12px}
+    .document-card-guidance strong{display:block;font-size:11px;letter-spacing:.045em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .document-card-guidance p{font-size:13px;line-height:1.55;margin:0;color:var(--ink)}
     .document-card-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:5px}
     .document-card-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid #edf1ee}
     .document-card-actions .btn{font-size:14px;padding:9px 12px}
@@ -175,7 +182,7 @@
         <article class="guide-card" onclick="openPhase(0)"><div class="guide-icon">⌕</div><div class="card-kicker">01 / Persiapan</div><h3>Temukan dan ajukan magang</h3><p>Pelajari proses mencari mitra, konsultasi dosen wali, FA03, dan surat rekomendasi.</p></article>
         <article class="guide-card" onclick="openPhase(1)"><div class="guide-icon">▤</div><div class="card-kicker">02 / Administrasi</div><h3>Urus dokumen konversi</h3><p>Kenali dokumen FX01, job description, FRS, dan pengajuan alih kredit.</p></article>
         <article class="guide-card" onclick="openPhase(2)"><div class="guide-icon">◷</div><div class="card-kicker">03 / Pelaksanaan</div><h3>Jalani kegiatan magang</h3><p>Pahami pemantauan SIM Magang, bimbingan, logbook, dan laporan.</p></article>
-        <article class="guide-card" onclick="showView('documents')"><div class="guide-icon">⌕</div><div class="card-kicker">04 / Pusat Dokumen</div><h3>Temukan formulir dan dokumen</h3><p>Cari FX01, formulir alih kredit, serta dokumen lain berdasarkan fase magang.</p></article>
+        <article class="guide-card" onclick="openPhase(3)"><div class="guide-icon">✓</div><div class="card-kicker">04 / Penyelesaian</div><h3>Selesaikan magang dan konversi nilai</h3><p>Pelajari proses alih kredit, pengumpulan laporan, presentasi, hingga pembaruan nilai akademik.</p></article>
       </div>
     </section>
 
@@ -242,6 +249,13 @@
   </label>
   <button class="btn secondary small documents-reset" type="button" onclick="resetDocumentFilters()">Reset</button>
  </div>
+ <div class="document-quick-search" aria-label="Pencarian cepat dokumen">
+  <span>Sering dicari:</span>
+  <button class="query-chip" type="button" onclick="setDocumentQuery('FX01')">FX01</button>
+  <button class="query-chip" type="button" onclick="setDocumentQuery('FA03')">FA03</button>
+  <button class="query-chip" type="button" onclick="setDocumentQuery('Alih Kredit')">Alih Kredit</button>
+  <button class="query-chip" type="button" onclick="setDocumentQuery('Logbook')">Logbook</button>
+ </div>
  <div class="documents-results-head">
   <div>
    <h2>Daftar dokumen</h2>
@@ -290,7 +304,7 @@ Apakah informasi tersebut masih berlaku dan siapa pihak yang dapat saya hubungi 
       <div class="note"><span class="note-icon">ⓘ</span><div>Referensi institusi di atas merupakan titik awal pengecekan. Pastikan edisi pedoman, cakupan program, serta ketentuan departemen yang relevan sebelum menetapkannya sebagai sumber final.</div></div>
     </section>
 
-    <footer class="footer"><div><strong>InternHub</strong> · Trusted Internship Knowledge Hub</div><div>Q3.03 Prototype · Q3.04 Core Build · Q3.08 Iteration 01</div></footer>
+    <footer class="footer"><div><strong>InternHub</strong> · Trusted Internship Knowledge Hub</div><div>Q3.03 Prototype · Q3.04 Core Build · Q3.08 Iteration 01 · Q3.10 Refinement</div></footer>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -339,22 +353,22 @@ const phases = [
  ],resources:[['Formulir Alihkredit','http://its.id/dsialihkredit'],['SOP Magang Konversi Departemen','https://isits.notion.site/SOP-Magang-Konversi-2ffd6a7d27c5801cbf2aeda01f9e1796']]}
 ];
 const documentCatalog = [
- {name:'SOP Magang Konversi Departemen',phase:'all',type:'SOP / Panduan',description:'Acuan prosedur yang menjadi dasar pembagian empat fase dan aktivitas magang konversi pada InternHub.',keywords:'sop prosedur tahapan alur departemen',url:'https://isits.notion.site/SOP-Magang-Konversi-2ffd6a7d27c5801cbf2aeda01f9e1796',source:'SOP Departemen'},
- {name:'Panduan Magang ITS Career Center',phase:0,type:'Panduan',description:'Referensi institusi mengenai informasi dan jalur program magang di ITS. Periksa kesesuaian dengan ketentuan departemen.',keywords:'panduan career center magang its',url:'https://www.its.ac.id/careers/id/magang/',source:'ITS Career Center'},
- {name:'Formulir FA03',phase:0,type:'Formulir',description:'Form yang disiapkan setelah rencana dan tempat magang memperoleh persetujuan dosen wali.',keywords:'fa03 form pengajuan sebelum persiapan rekomendasi',url:'',source:'SOP Departemen'},
- {name:'Pendaftaran FA03 melalui LADSI',phase:0,type:'Formulir / Pendaftaran',description:'Kanal pendaftaran pengajuan FA03. URL spesifik LADSI belum dicantumkan pada sumber yang digunakan.',keywords:'ladsi daftar pendaftaran pengajuan fa03',url:'',source:'SOP Departemen'},
- {name:'Surat Rekomendasi Magang',phase:0,type:'Dokumen keluaran',description:'Surat yang diterbitkan program studi untuk dikirimkan kepada mitra bersama proposal atau persyaratan lainnya.',keywords:'surat rekomendasi prodi proposal mitra',url:'',source:'Diproses oleh Prodi'},
- {name:'Template / Folder FX01',phase:1,type:'Template Dokumen',description:'Folder bersama untuk memperoleh dokumen FX01 yang digunakan dalam pengajuan rencana konversi mata kuliah.',keywords:'fx01 template form folder mata kuliah konversi',url:'http://its.id/poolfx01',source:'SOP Departemen'},
- {name:'Job Description dari Mitra',phase:1,type:'Dokumen Mitra',description:'Dokumen uraian pekerjaan atau job description yang disiapkan dari informasi program magang mitra.',keywords:'job description jobdesk uraian pekerjaan mitra',url:'',source:'Disediakan oleh Mitra'},
- {name:'Google Form Pengumpulan FX01 dan Job Description',phase:1,type:'Formulir Pengumpulan',description:'Kanal pengumpulan dokumen FX01, job description, dan dokumen pendukung sesuai SOP departemen.',keywords:'google form unggah upload pengumpulan fx01 job description',url:'https://forms.gle/zbkf4y7dSGoshgvV9',source:'SOP Departemen'},
- {name:'Form Rencana Alih Kredit',phase:1,type:'Formulir Pengajuan',description:'Form untuk mengirim FX01 setelah proses persetujuan dan pengisian FRS sesuai alur departemen.',keywords:'rencana alih kredit form fx01 administrasi',url:'http://its.id/dsirencanaalihkredit',source:'SOP Departemen'},
- {name:'Pengisian FRS melalui pilihan MBKM',phase:1,type:'Proses Akademik',description:'Mahasiswa mengisi seluruh mata kuliah yang tercantum pada FX01 melalui pilihan MBKM setelah memperoleh persetujuan dosen wali.',keywords:'frs mbkm akademik mata kuliah myits',url:'',source:'SOP Departemen'},
- {name:'SIM Magang',phase:2,type:'Platform / Sistem',description:'Digunakan untuk pemantauan pelaksanaan magang dan pengisian logbook. URL akses khusus belum dicantumkan pada sumber yang digunakan.',keywords:'sim magang monitoring pemantauan logbook',url:'',source:'SOP Departemen'},
- {name:'Logbook Magang',phase:2,type:'Catatan Kegiatan',description:'Catatan aktivitas magang yang diisi mahasiswa melalui SIM Magang sesuai mekanisme yang berlaku.',keywords:'logbook jurnal catatan kegiatan sim magang',url:'',source:'Melalui SIM Magang'},
- {name:'Penilaian Magang dari Mitra',phase:2,type:'Dokumen Penilaian',description:'Dokumen penilaian yang diminta mahasiswa kepada pihak mitra sebagai salah satu kelengkapan proses alih kredit.',keywords:'penilaian evaluasi assessment mitra industri',url:'',source:'Disediakan oleh Mitra'},
- {name:'Formulir Alihkredit',phase:3,type:'Formulir Pengumpulan',description:'Form untuk mengumpulkan FX01, penilaian dari mitra industri, laporan magang, dan dokumen pendukung setelah magang selesai.',keywords:'alihkredit alih kredit form penyelesaian konversi',url:'http://its.id/dsialihkredit',source:'SOP Departemen'},
- {name:'Laporan Magang',phase:3,type:'Dokumen Laporan',description:'Laporan hasil pelaksanaan magang yang disiapkan mahasiswa dan dikumpulkan sebagai bagian dari proses alih kredit.',keywords:'laporan report magang akhir',url:'',source:'Disusun oleh Mahasiswa'},
- {name:'MyITS Academic dan SIAKAD',phase:3,type:'Sistem Akademik',description:'Nilai hasil konversi dimasukkan melalui MyITS Academic dan diperbarui pada SIAKAD setelah proses administrasi selesai.',keywords:'nilai grade myits academic siakad konversi',url:'',source:'SOP Departemen'}
+ {name:'SOP Magang Konversi Departemen',phase:'all',type:'SOP / Panduan',description:'Acuan prosedur yang menjadi dasar pembagian empat fase dan aktivitas magang konversi pada InternHub.',keywords:'sop prosedur tahapan alur departemen',url:'https://isits.notion.site/SOP-Magang-Konversi-2ffd6a7d27c5801cbf2aeda01f9e1796',source:'SOP Departemen',nextStep:'Gunakan untuk memahami urutan proses dan mencocokkan persyaratan pada setiap fase.'},
+ {name:'Panduan Magang ITS Career Center',phase:0,type:'Panduan',description:'Referensi institusi mengenai informasi dan jalur program magang di ITS. Periksa kesesuaian dengan ketentuan departemen.',keywords:'panduan career center magang its',url:'https://www.its.ac.id/careers/id/magang/',source:'ITS Career Center',nextStep:'Gunakan sebagai referensi awal saat mencari peluang magang, lalu cocokkan dengan SOP departemen.'},
+ {name:'Formulir FA03',phase:0,type:'Formulir',description:'Form yang disiapkan setelah rencana dan tempat magang memperoleh persetujuan dosen wali.',keywords:'fa03 form pengajuan sebelum persiapan rekomendasi',url:'',source:'SOP Departemen',nextStep:'Siapkan dan lengkapi FA03 setelah memperoleh arahan dan persetujuan dosen wali.'},
+ {name:'Pendaftaran FA03 melalui LADSI',phase:0,type:'Formulir / Pendaftaran',description:'Kanal pendaftaran pengajuan FA03. URL spesifik LADSI belum dicantumkan pada sumber yang digunakan.',keywords:'ladsi daftar pendaftaran pengajuan fa03',url:'',source:'SOP Departemen',nextStep:'Daftarkan pengajuan FA03 melalui kanal LADSI yang diinformasikan oleh departemen.'},
+ {name:'Surat Rekomendasi Magang',phase:0,type:'Dokumen keluaran',description:'Surat yang diterbitkan program studi untuk dikirimkan kepada mitra bersama proposal atau persyaratan lainnya.',keywords:'surat rekomendasi prodi proposal mitra',url:'',source:'Diproses oleh Prodi',nextStep:'Tunggu penerbitan dari Prodi, kemudian kirimkan kepada mitra bersama proposal dan persyaratan yang diminta.'},
+ {name:'Template / Folder FX01',phase:1,type:'Template Dokumen',description:'Folder bersama untuk memperoleh dokumen FX01 yang digunakan dalam pengajuan rencana konversi mata kuliah.',keywords:'fx01 template form folder mata kuliah konversi',url:'http://its.id/poolfx01',source:'SOP Departemen',nextStep:'Buka folder untuk memperoleh dan melengkapi FX01 setelah mendapatkan penerimaan dari mitra.'},
+ {name:'Job Description dari Mitra',phase:1,type:'Dokumen Mitra',description:'Dokumen uraian pekerjaan atau job description yang disiapkan dari informasi program magang mitra.',keywords:'job description jobdesk uraian pekerjaan mitra',url:'',source:'Disediakan oleh Mitra',nextStep:'Minta atau siapkan job description dari mitra sebagai dokumen pendukung pengajuan konversi.'},
+ {name:'Google Form Pengumpulan FX01 dan Job Description',phase:1,type:'Formulir Pengumpulan',description:'Kanal pengumpulan dokumen FX01, job description, dan dokumen pendukung sesuai SOP departemen.',keywords:'google form unggah upload pengumpulan fx01 job description',url:'https://forms.gle/zbkf4y7dSGoshgvV9',source:'SOP Departemen',nextStep:'Unggah FX01 dan job description setelah dokumen disiapkan sesuai arahan Prodi.'},
+ {name:'Form Rencana Alih Kredit',phase:1,type:'Formulir Pengajuan',description:'Form untuk mengirim FX01 setelah proses persetujuan dan pengisian FRS sesuai alur departemen.',keywords:'rencana alih kredit form fx01 administrasi',url:'http://its.id/dsirencanaalihkredit',source:'SOP Departemen',nextStep:'Ajukan rencana alih kredit setelah proses persetujuan FX01 dan pengisian FRS MBKM sesuai alur departemen.'},
+ {name:'Pengisian FRS melalui pilihan MBKM',phase:1,type:'Proses Akademik',description:'Mahasiswa mengisi seluruh mata kuliah yang tercantum pada FX01 melalui pilihan MBKM setelah memperoleh persetujuan dosen wali.',keywords:'frs mbkm akademik mata kuliah myits',url:'',source:'SOP Departemen',nextStep:'Isi mata kuliah yang tercantum pada FX01 melalui pilihan MBKM setelah memperoleh persetujuan yang diperlukan.'},
+ {name:'SIM Magang',phase:2,type:'Platform / Sistem',description:'Digunakan untuk pemantauan pelaksanaan magang dan pengisian logbook. URL akses khusus belum dicantumkan pada sumber yang digunakan.',keywords:'sim magang monitoring pemantauan logbook',url:'',source:'SOP Departemen',nextStep:'Gunakan selama pelaksanaan magang untuk mengikuti proses pemantauan dan administrasi yang diarahkan Prodi.'},
+ {name:'Logbook Magang',phase:2,type:'Catatan Kegiatan',description:'Catatan aktivitas magang yang diisi mahasiswa melalui SIM Magang sesuai mekanisme yang berlaku.',keywords:'logbook jurnal catatan kegiatan sim magang',url:'',source:'Melalui SIM Magang',nextStep:'Catat aktivitas magang secara berkala melalui SIM Magang sesuai ketentuan yang berlaku.'},
+ {name:'Penilaian Magang dari Mitra',phase:2,type:'Dokumen Penilaian',description:'Dokumen penilaian yang diminta mahasiswa kepada pihak mitra sebagai salah satu kelengkapan proses alih kredit.',keywords:'penilaian evaluasi assessment mitra industri',url:'',source:'Disediakan oleh Mitra',nextStep:'Koordinasikan dengan mitra untuk memperoleh penilaian sebagai salah satu dokumen penyelesaian magang.'},
+ {name:'Formulir Alihkredit',phase:3,type:'Formulir Pengumpulan',description:'Form untuk mengumpulkan FX01, penilaian dari mitra industri, laporan magang, dan dokumen pendukung setelah magang selesai.',keywords:'alihkredit alih kredit form penyelesaian konversi',url:'http://its.id/dsialihkredit',source:'SOP Departemen',nextStep:'Setelah magang selesai, ajukan dokumen FX01, penilaian mitra, laporan, dan kelengkapan lain melalui formulir ini.'},
+ {name:'Laporan Magang',phase:3,type:'Dokumen Laporan',description:'Laporan hasil pelaksanaan magang yang disiapkan mahasiswa dan dikumpulkan sebagai bagian dari proses alih kredit.',keywords:'laporan report magang akhir',url:'',source:'Disusun oleh Mahasiswa',nextStep:'Susun laporan hasil kegiatan magang dan siapkan untuk proses pengajuan alih kredit serta presentasi.'},
+ {name:'MyITS Academic dan SIAKAD',phase:3,type:'Sistem Akademik',description:'Nilai hasil konversi dimasukkan melalui MyITS Academic dan diperbarui pada SIAKAD setelah proses administrasi selesai.',keywords:'nilai grade myits academic siakad konversi',url:'',source:'SOP Departemen',nextStep:'Periksa pembaruan nilai setelah Prodi menyelesaikan proses konversi dan input nilai.'}
 ];
 function escapeDocumentHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
 function documentPhaseLabel(phase){return phase==='all'?'Semua fase':`Fase 0${Number(phase)+1} · ${['Persiapan','Administrasi','Pelaksanaan','Penyelesaian'][Number(phase)]}`;}
@@ -366,7 +380,7 @@ function renderDocumentCatalog(){
  const query=(input?.value||'').trim().toLowerCase();
  const selected=filter?.value||'all';
  const results=documentCatalog.filter(doc=>{
-  const text=[doc.name,doc.description,doc.type,doc.keywords,doc.source,documentPhaseLabel(doc.phase)].join(' ').toLowerCase();
+  const text=[doc.name,doc.description,doc.type,doc.keywords,doc.source,doc.nextStep,documentPhaseLabel(doc.phase)].join(' ').toLowerCase();
   const matchesQuery=!query||text.includes(query);
   const matchesPhase=selected==='all'||doc.phase==='all'||String(doc.phase)===selected;
   return matchesQuery&&matchesPhase;
@@ -375,17 +389,33 @@ function renderDocumentCatalog(){
  if(!results.length){host.innerHTML='<div class="empty" style="grid-column:1/-1">Dokumen tidak ditemukan. Coba kata kunci lain atau ubah filter fase.</div>';return;}
  host.innerHTML=results.map(doc=>{
   const status=doc.url?'<span class="tag green">Tautan tercantum</span>':'<span class="tag warning">Perlu konfirmasi</span>';
+  const index=documentCatalog.indexOf(doc);
   const action=doc.url
    ?`<a class="btn small" href="${escapeDocumentHTML(doc.url)}" target="_blank" rel="noopener">Buka tautan ↗</a>`
-   :'<button class="btn secondary small" type="button" onclick="showView(\'confirm\')">Cara konfirmasi →</button>';
+   :`<button class="btn secondary small" type="button" onclick="goToDocumentConfirmation(${index})">Konfirmasi dokumen →</button>`;
   return `<article class="document-card">
    <div class="document-card-top"><span class="tag blue">${escapeDocumentHTML(documentPhaseLabel(doc.phase))}</span>${status}</div>
    <h3>${escapeDocumentHTML(doc.name)}</h3>
    <p>${escapeDocumentHTML(doc.description)}</p>
-   <div class="document-card-meta"><span class="actor">${escapeDocumentHTML(doc.type)}</span><span class="actor">${escapeDocumentHTML(doc.source)}</span></div>
+   <div class="document-card-guidance"><strong>Langkah berikutnya</strong><p>${escapeDocumentHTML(doc.nextStep)}</p></div>
+   <div class="document-card-meta"><span class="actor">${escapeDocumentHTML(doc.type)}</span><span class="actor">Sumber: ${escapeDocumentHTML(doc.source)}</span></div>
    <div class="document-card-actions">${action}</div>
   </article>`;
  }).join('');
+}
+function setDocumentQuery(value){
+ const input=document.getElementById('documentSearch');
+ if(input)input.value=value;
+ const filter=document.getElementById('documentPhaseFilter');
+ if(filter)filter.value='all';
+ renderDocumentCatalog();
+}
+function goToDocumentConfirmation(index){
+ const doc=documentCatalog[index];
+ if(!doc){showView('confirm');return;}
+ const message=`Halo, saya mahasiswa yang sedang menjalani atau merencanakan magang konversi. Saya ingin mengonfirmasi informasi terkait dokumen berikut:\n\n• Dokumen: ${doc.name}\n• Tahap penggunaan: ${documentPhaseLabel(doc.phase)}\n• Sumber pada InternHub: ${doc.source}\n• Hal yang ingin dipastikan: tautan atau kanal pengajuan yang digunakan, serta pihak yang tepat untuk dikonfirmasi.\n\nApakah informasi tersebut masih berlaku dan bagaimana langkah selanjutnya? Terima kasih.`;
+ document.getElementById('messageText').textContent=message;
+ showView('confirm');
 }
 function resetDocumentFilters(){
  const input=document.getElementById('documentSearch');
